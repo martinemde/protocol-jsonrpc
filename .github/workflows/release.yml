@@ -27,5 +27,11 @@ jobs:
           bundler-cache: false
           ruby-version: '4.0'
 
+      - name: Install release dependencies without cache
+        run: |
+          bundle config set --local path "$PWD/vendor/bundle"
+          bundle config set --local deployment true
+          bundle install
+
       # Release
       - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1
